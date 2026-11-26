@@ -34,7 +34,8 @@ const formatCoordinate = (
   ],
 ): string => {
   const [latitude, longitude, locationName] = location;
-  return `Location: ${locationName} (${latitude} ${longitude})`;
+
+  return `Location: ${locationName} (${latitude}, ${longitude})`;
 };
 formatCoordinate([23.81, 90.41, 'Dhaka']);
 formatCoordinate([22.35, 91.78, 'Chittagong']);
@@ -100,7 +101,12 @@ class Employee {
   get _baseSalary(): number {
     return this.baseSalary;
   }
+
+  getDetails(): string {
+    return `Employee: ${this.name}, Base Salary: ${this._baseSalary}`;
+  }
 }
+
 class Manager extends Employee {
   constructor(
     name: string,
@@ -109,9 +115,7 @@ class Manager extends Employee {
   ) {
     super(name, baseSalary);
   }
-  getDetails(): string {
-    return `Employee: ${this.name}, Base Salary: ${this._baseSalary}`;
-  }
+
   getRoleInfo(): string {
     return `Manager of ${this.department}: ${this.name}`;
   }
@@ -122,13 +126,14 @@ manager.getRoleInfo();
 
 const validateAgeAsync = async (age: number): Promise<string> => {
   return await new Promise((resolve, reject) => {
+    if (age < 18) {
+      return reject(new Error('Access Denied: Must be 18 or older'));
+    }
+
     setTimeout(() => {
-      if (age >= 18) {
-        resolve('Access Granted');
-      } else {
-        reject(new Error('Access Denied: Must be 18 or older'));
-      }
+      resolve('Access Granted');
     }, 1000);
   });
 };
-validateAgeAsync(18);
+validateAgeAsync(20);
+validateAgeAsync(15);
