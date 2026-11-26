@@ -1,42 +1,79 @@
-Access Modifiers in TypeScript OOP
+# Access Modifiers in TypeScript OOP: Public, Private, Protected, and Readonly Explained
 
-Introduction
+## Introduction
 
-In TypeScript, access modifiers are used to control who can access the
-properties and methods of a class. They are an important part of Object-Oriented
-Programming because they help keep data organized and prevent unwanted changes.
-TypeScript mainly provides four modifiers: 'public', 'private', 'protected', and
-'readonly'.
+Access modifiers are important features of Object-Oriented Programming (OOP) in
+TypeScript. They control how class properties and methods can be accessed or
+modified. TypeScript provides four commonly used modifiers: `public`, `private`,
+`protected`, and `readonly`. Understanding them helps developers write secure,
+organized, and maintainable code.
 
-Understanding the Access Modifiers
+## Detailed Explanation
 
-1. Public
+**1. Public Modifier**
 
-The 'public' modifier is the most flexible one. It allows properties and methods
-to be accessed from anywhere. Developers do not need to write it explicitly
-because all class members are public by default.
+The `public` modifier allows properties and methods to be accessed from
+anywhere, including inside and outside the class. It is the default access
+modifier in TypeScript.
 
-2. Private
+```ts
+class User {
+  public name = 'John';
+}
 
-The 'private' modifier is used when a property or method should only be
-available inside its own class. It prevents direct access from outside the
-class, helping developers protect internal data.
+const user = new User();
+console.log(user.name); // John
+```
 
-3. Protected
+**2. Private Modifier**
 
-The 'protected' modifier is quite similar to 'private', but it also allows
-access from child classes. It becomes useful when working with inheritance and
-sharing functionality between related classes.
+The `private` modifier restricts access to a property or method within its
+declaring class. It cannot be accessed directly from outside the class or its
+subclasses.
 
-4. Readonly
+```ts
+class Account {
+  private balance = 5000;
+}
+```
 
-The 'readonly' modifier is used when a property should not be reassigned after
-initialization. Its value can be set when declaring the property or inside the
-constructor. This helps keep important values unchanged.
+**3. Protected Modifier**
 
-Conclusion
+The `protected` modifier allows access within the declaring class and its
+subclasses, but not from external objects.
 
-Each modifier has its own purpose in TypeScript. 'public' allows open access,
-'private' restricts access, 'protected' supports inheritance, and 'readonly'
-prevents reassignment. Choosing the right modifier makes code easier to manage
-and helps developers build more reliable applications.
+```ts
+class Person {
+  protected age = 25;
+}
+
+class Employee extends Person {
+  showAge() {
+    console.log(this.age);
+  }
+}
+```
+
+**4. Readonly Modifier**
+
+The `readonly` modifier allows a property to be assigned only during declaration
+or inside the constructor. After initialization, its value cannot be reassigned.
+
+```ts
+class Product {
+  readonly id: number;
+
+  constructor(id: number) {
+    this.id = id;
+  }
+}
+```
+
+## Conclusion
+
+Access modifiers help control data visibility and protect class properties from
+unauthorized access. Use `public` for accessible members, `private` for internal
+implementation, `protected` for inheritance-based access, and `readonly` for
+values that should not be reassigned after initialization. Choosing the
+appropriate modifier improves encapsulation, maintainability, and overall code
+quality.

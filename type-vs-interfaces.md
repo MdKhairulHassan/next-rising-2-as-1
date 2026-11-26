@@ -1,42 +1,80 @@
-Type Aliases vs Interfaces in TypeScript: What's the Difference?
+# Type Aliases vs Interfaces in TypeScript: Key Differences and When to Use Them
 
-Introduction
+## Introduction
 
-When working with TypeScript, developers often need to define the structure of
-data. For this purpose, TypeScript provides two useful features: 'type' aliases
-and 'interface'. At first, they may seem almost the same, but there are some
-differences that make each one useful in different situations.
+TypeScript provides two common ways to define custom types: `type` aliases and
+`interface`. Both help developers describe object structures and improve type
+safety. Although they appear similar, they have important differences in
+flexibility, extensibility, and functionality.
 
-Key Differences
+## Detailed Explanation
 
-1. Defining Object Structures
+**1. Defining Object Structures**
 
-Both 'type' and 'interface' can describe the properties and their data types
-inside an object. For simple object structures, they work in a very similar way.
+Both `type` and `interface` can define object properties.
 
-2. Declaration Merging
+```ts
+interface User {
+  name: string;
+  age: number;
+}
 
-One major difference is that interfaces support declaration merging. This means
-developers can declare the same interface more than once, and TypeScript
-automatically combines their properties. However, type aliases do not support
-this feature.
+type Product = {
+  name: string;
+  price: number;
+};
+```
 
-3. Union and Intersection Types
+For basic object definitions, both work similarly.
 
-Type aliases are more flexible when creating complex types. They support union
-and intersection types, allowing developers to combine multiple types or define
-a value that can have different possible types. Interfaces cannot directly
-define union types.
+**2. Declaration Merging**
 
-4. Extending Types
+Interfaces support declaration merging, meaning multiple declarations with the
+same name are automatically combined.
 
-Interfaces use the 'extends' keyword to inherit properties from other
-interfaces. Type aliases can achieve similar results using intersection types.
+```ts
+interface User {
+  name: string;
+}
 
-Conclusion
+interface User {
+  email: string;
+}
+```
 
-Both options are useful in TypeScript, but the choice depends on the situation.
-I would prefer 'interface' for defining object structures and reusable
-contracts. On the other hand, 'type' is a better choice for union types, tuples,
-and complex type definitions. Understanding these differences helps developers
-write cleaner and more maintainable code.
+Now, `User` contains both `name` and `email`. However, type aliases cannot be
+declared multiple times with the same name.
+
+**3. Union and Intersection Types**
+
+Type aliases support union and intersection types, making them more flexible for
+complex type definitions.
+
+```ts
+type Status = 'success' | 'error';
+
+type Admin = User & {
+  role: string;
+};
+```
+
+Interfaces cannot directly represent union types, but they can extend other
+interfaces.
+
+**4. Extensibility**
+
+Interfaces use the `extends` keyword, whereas type aliases commonly use
+intersection (`&`) to combine existing structures.
+
+```ts
+interface Admin extends User {
+  role: string;
+}
+```
+
+## Conclusion
+
+Choose `interface` when defining object structures, reusable contracts, and
+extensible APIs. Choose `type` when working with unions, intersections,
+primitives, tuples, or complex type compositions. Both are useful, and the best
+choice depends on your application's requirements and coding conventions.
